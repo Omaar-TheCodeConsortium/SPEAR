@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { asset } from "@/lib/constants";
+import { LAUNCH, asset } from "@/lib/constants";
 import Stage from "@/components/app/Stage";
 import AppShell from "@/components/app/AppShell";
 import { OverviewScreen } from "@/components/app/screens";
 import { filming, frameOn, heroLoop, heroTour } from "@/components/app/demos";
-import { BUTTON_DARK, BUTTON_LIGHT, SpearMeaning } from "./ui";
+import { BUTTON_DARK, BUTTON_LIGHT, SampleNote, SpearMeaning } from "./ui";
 
 const HERO_LABEL =
   "The SPEAR overview screen: occupancy, restaurant tables, kitchen alerts, tonight's arrivals and restaurant bills sent to rooms.";
@@ -74,6 +74,9 @@ export default function Hero() {
         <p data-intro="" className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-taupe md:text-[20px]">
           SPEAR OS runs your front desk, restaurant, kitchen and housekeeping as one product, and keeps working when the internet doesn&apos;t.
         </p>
+        <p data-intro="" className="mt-4 text-[15px] font-semibold text-brass-deep">
+          {LAUNCH.line}
+        </p>
         <p data-intro="" className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <a href="#contact" className={BUTTON_DARK}>
             Contact us
@@ -98,6 +101,7 @@ export default function Hero() {
             </AppShell>
           </Stage>
         </div>
+        <SampleNote />
       </div>
     </section>
   );

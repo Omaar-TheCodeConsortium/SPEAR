@@ -35,7 +35,7 @@ import { BookingScreen, ChannelScreen, EventsScreen, RevenueScreen } from "@/com
 import { BuffetScreen, FloorScreen, MenusScreen, OrderingScreen } from "@/components/app/screens-restaurant";
 import { LocksScreen, MessagingScreen, ProfilesScreen, StaffScreen, WebsiteScreen } from "@/components/app/screens-guests";
 import { MODULE_GROUPS, MODULE_INDEX, MODULES, type ModuleId } from "./modules";
-import { EYEBROW, SectionHead } from "./ui";
+import { SampleNote, EYEBROW, SectionHead } from "./ui";
 
 // Every module's screen and demo. A module without one would show a placeholder.
 type Demo = { Screen: ComponentType; rail: RailKey; demo: (kit: DemoKit) => void; film: Film };
@@ -397,6 +397,7 @@ export default function Explorer() {
           </div>
         ))}
       </div>
+      <SampleNote className="px-5 pt-8" />
     </section>
   );
 }

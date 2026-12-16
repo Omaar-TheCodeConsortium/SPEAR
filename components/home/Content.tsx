@@ -1,5 +1,6 @@
 import { Check, Plus } from "lucide-react";
-import { COMPANY, SOCIALS, asset } from "@/lib/constants";
+import { Fragment } from "react";
+import { COMPANY, EMAILS, FOUNDERS, SOCIALS, asset } from "@/lib/constants";
 import { SocialIcon } from "@/components/brands";
 import { BUTTON_DARK, BUTTON_LIGHT, EYEBROW, H2, SectionHead, SpearMeaning } from "./ui";
 
@@ -86,7 +87,19 @@ export function Owned() {
         </div>
         <div>
           <p className="text-[17px] leading-relaxed text-taupe md:text-[19px]">
-            SPEAR is our own product. We design it, build it, host it and support it. Every property runs the same SPEAR, so an improvement made for one reaches all of them.
+            SPEAR is our own product. We design it and build it, and we will host and support it. Every property will run the same SPEAR, so an improvement made for one will reach all of them.
+          </p>
+          <p className="mt-4 text-[15px] leading-relaxed text-taupe">
+            The Code Consortium was founded in Kandy, Sri Lanka, in July 2026 by{" "}
+            {FOUNDERS.map(({ name, url }, i) => (
+              <Fragment key={name}>
+                {i === 0 ? "" : i === FOUNDERS.length - 1 ? " and " : ", "}
+                <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-espresso underline decoration-brass underline-offset-4 hover:decoration-espresso">
+                  {name}
+                </a>
+              </Fragment>
+            ))}
+            .
           </p>
           <a href={COMPANY.url} className="mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-brass underline-offset-4 hover:decoration-espresso">
             About The Code Consortium <span aria-hidden="true">→</span>
@@ -101,16 +114,24 @@ export function Owned() {
 
 export const FAQS = [
   [
+    "When can we start using SPEAR?",
+    "SPEAR OS is in development and planned to launch in February 2027. We don't have customers using it yet. Tell us about your property and we'll show you where it stands today.",
+  ],
+  [
     "Can we use SPEAR for just the restaurant, or just the hotel?",
     "Yes. Every part of SPEAR works on its own. Start with the Restaurant or Hotel package and switch on more when you need it.",
   ],
   [
     "What happens when the internet goes down?",
-    "Your tills, kitchen screens and front desk keep working through the SPEAR server on your property, for up to 72 hours with no sale lost. When the connection comes back, everything syncs, and anything that clashes is shown on screen for you to settle.",
+    "Your tills, kitchen screens and front desk keep working through the SPEAR server on your property. We're designing it to run for up to 72 hours without losing a sale. When the connection comes back, everything syncs, and your team is alerted to anything that clashes.",
   ],
   [
     "Does it work with Booking.com, Expedia and Agoda?",
-    "Yes. The channel manager keeps your rates and availability in step across them, and SPEAR queues every booking in order, so a room is never sold twice.",
+    "Yes. They all connect to one calendar in SPEAR. When a room is booked on one, SPEAR updates the others, which helps prevent double bookings.",
+  ],
+  [
+    "Can a room still be booked twice?",
+    "It can happen, most likely during an internet outage: your front desk keeps taking bookings, and the booking sites can't see them yet. As soon as the connection is back, SPEAR compares both sides and alerts your team to any clash, so you can move or contact a guest before they arrive.",
   ],
   [
     "How do guests check in?",
@@ -164,7 +185,7 @@ function TccMark({ className = "" }: { className?: string }) {
 
 const FOOTER_LINKS: [string, [string, string][]][] = [
   ["SPEAR OS", [["See it work", "#product"], ["Modules", "#modules"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Contact us", "#contact"], ["Client login", "login/"]]],
-  [COMPANY.name, [["Company website", COMPANY.url]]],
+  [COMPANY.name, [["Company website", COMPANY.url], [EMAILS.enquiries, `mailto:${EMAILS.enquiries}`], ["Privacy Policy", "privacy/"], ["Terms of Use", "terms/"]]],
 ];
 
 const FOOTER_HEAD = "text-[12px] font-semibold uppercase tracking-[0.14em] text-brass-deep";
@@ -173,7 +194,8 @@ const SOCIAL =
 
 const FOOTER_LINK = "inline-flex min-h-9 items-center text-[14px] text-taupe transition-colors hover:text-espresso";
 
-export function Footer() {
+// home: where the section links point from, for pages other than the home page.
+export function Footer({ home = "" }: { home?: string }) {
   return (
     <footer className="relative mt-24 overflow-hidden border-t border-line md:mt-32">
       <div className="mx-auto grid max-w-[1280px] items-start gap-14 px-5 pb-10 pt-16 text-center md:grid-cols-[1fr_auto_1fr] md:gap-10 md:px-8 md:text-left">
@@ -200,7 +222,7 @@ export function Footer() {
                 <ul className="mt-3">
                   {links.map(([label, href]) => (
                     <li key={label}>
-                      <a href={href.startsWith("http") ? href : href.startsWith("#") ? href : asset(`/${href}`)} className={FOOTER_LINK}>
+                      <a href={/^(http|mailto)/.test(href) ? href : href.startsWith("#") ? `${home}${href}` : asset(`/${href}`)} className={`${FOOTER_LINK} break-all`}>
                         {label}
                       </a>
                     </li>

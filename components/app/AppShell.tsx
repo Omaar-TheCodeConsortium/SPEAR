@@ -48,7 +48,7 @@ export default function AppShell({ active, children }: { active: RailKey; childr
       <header className="absolute left-16 right-0 top-0 flex h-[60px] items-center justify-between border-b border-line bg-parchment/70 px-6">
         <div className="leading-tight">
           <p className="text-[12px] font-bold uppercase tracking-[0.08em]">SPEAR OS</p>
-          <p className="text-[12px] text-taupe">The Grand Azure Hotel &amp; Bistro</p>
+          <p className="text-[12px] text-taupe">Marlowe Bay Hotel &amp; Bistro</p>
         </div>
         <div className="flex h-9 w-[340px] items-center gap-2 rounded-full border border-line bg-linen px-4 text-[13px] text-taupe">
           <Search size={15} className="text-brass-deep" />

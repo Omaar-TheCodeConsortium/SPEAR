@@ -30,7 +30,7 @@ export function BookingScreen() {
             </span>
           </div>
           <div className="flex flex-1 flex-col p-5">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-brass-deep">The Grand Azure</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-brass-deep">Marlowe Bay</p>
             <p className="text-[24px] font-semibold tracking-[-0.01em]">Book direct for our best rate</p>
             <div className="mt-3 grid grid-cols-3 gap-2 text-[13px]">
               <span className="rounded-md border border-line px-3 py-2"><Label>Check in</Label>Thu 4 Oct</span>

@@ -77,7 +77,7 @@ export function MessagingScreen() {
 
 const HISTORY = [
   ["Stay · Suite 404 · 3 nights", "Mar 2026", "$2,140"],
-  ["Azure Bistro · tasting menu", "Mar 2026", "$310"],
+  ["Marlowe Bistro · tasting menu", "Mar 2026", "$310"],
   ["Stay · Suite 404 · 4 nights", "Dec 2025", "$2,860"],
   ["Spa · couples massage", "Dec 2025", "$240"],
 ];
@@ -104,7 +104,7 @@ export function ProfilesScreen() {
         <Card d="pr-history" className="p-5">
           <Label>Stays and meals</Label>
           <div data-d="pr-new" className={`mt-2 flex items-center justify-between rounded-md border border-brass/50 bg-brass/10 px-3 py-3 text-[13px] ${HIDDEN}`}>
-            <span><span className="block font-semibold">Azure Bistro · Table 8 · tonight</span><span className="block text-[12px] text-taupe">Charged to Suite 404</span></span>
+            <span><span className="block font-semibold">Marlowe Bistro · Table 8 · tonight</span><span className="block text-[12px] text-taupe">Charged to Suite 404</span></span>
             <span className="font-semibold">$409.82</span>
           </div>
           {HISTORY.map(([what, when, amount]) => (
@@ -152,7 +152,7 @@ export function LocksScreen() {
         <div data-d="lk-phone" className="relative mx-auto flex h-full w-[240px] flex-col overflow-hidden rounded-[30px] border-[6px] border-espresso bg-[#2b231d] p-3">
           <p className="mt-1 text-center text-[11px] font-semibold text-linen/70">Wallet</p>
           <div data-d="lk-pass" className={`mt-3 rounded-xl bg-[linear-gradient(160deg,#c79a45,#7c5801)] p-4 text-espresso ${HIDDEN}`}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em]">The Grand Azure</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em]">Marlowe Bay</p>
             <p className="mt-4 text-[26px] font-semibold leading-none">Room 305</p>
             <p data-d="lk-pass-dates" className="mt-1 text-[12px] font-semibold">Thu 4 – Sun 7 Oct</p>
             <p className="mt-6 flex items-center gap-1.5 text-[11px] font-semibold"><Nfc size={14} /> Hold near the lock</p>
@@ -311,13 +311,13 @@ export function WebsiteScreen() {
             <span className="h-2.5 w-2.5 rounded-full bg-line" />
             <span className="h-2.5 w-2.5 rounded-full bg-line" />
             <span data-d="ws-domain" className="ml-3 flex items-center gap-2 rounded-full bg-linen px-3 py-1 text-[12px] text-espresso">
-              <Lock size={11} className="text-sage-deep" /> grandazure.com
+              <Lock size={11} className="text-sage-deep" /> marlowebay.example
             </span>
           </div>
           <div className="relative flex-1 overflow-hidden bg-white" style={SERIF}>
             {/* The site's own navigation stays put while the page scrolls under it */}
             <div className="absolute inset-x-0 top-0 z-20 flex h-12 items-center justify-between bg-white/95 px-6 shadow-[0_1px_0_rgba(0,0,0,0.06)]">
-              <span className="text-[15px] tracking-[0.22em] text-[#1d2b33]">THE GRAND AZURE</span>
+              <span className="text-[15px] tracking-[0.22em] text-[#1d2b33]">MARLOWE BAY</span>
               <span className="flex items-center gap-5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5a62]">
                 <span>Stay</span>
                 <span>Dine</span>
@@ -337,7 +337,7 @@ export function WebsiteScreen() {
                   <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">Beachfront resort &amp; bistro</p>
                   <p className="mt-2 text-[40px] leading-[1.05]">A quiet stay by the sea</p>
                   <span data-d="ws-dine" className="mt-3 inline-flex items-center gap-1.5 border-b border-white/70 pb-0.5 font-sans text-[12px] font-semibold">
-                    Reserve a table at Azure Bistro <ArrowRight size={13} />
+                    Reserve a table at Marlowe Bistro <ArrowRight size={13} />
                   </span>
                 </div>
                 <div className="absolute inset-x-7 bottom-6 grid grid-cols-[1fr_1fr_1fr_auto] items-center gap-px overflow-hidden rounded-lg bg-[#e8e2d8] font-sans shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)]">
@@ -354,7 +354,7 @@ export function WebsiteScreen() {
               {/* Dining, with the table booking that reads the SPEAR floor plan */}
               <section className="grid h-1/2 grid-cols-[230px_1fr] gap-6 bg-[#faf7f2] px-7 pb-6 pt-16">
                 <div>
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6a2f]">Azure Bistro</p>
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6a2f]">Marlowe Bistro</p>
                   <p className="mt-1.5 text-[26px] leading-[1.1] text-[#1d2b33]">Dinner on the terrace</p>
                   <p className="mt-2 font-sans text-[12px] leading-relaxed text-[#5c6870]">Coastal cooking from 18:00, every night. Pick the table you&apos;d like.</p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -406,7 +406,7 @@ export function WebsiteScreen() {
 
         {/* SPEAR, where the plan is drawn */}
         <Card d="ws-spear" className="flex flex-col p-4">
-          <Label>In SPEAR · Azure Bistro</Label>
+          <Label>In SPEAR · Marlowe Bistro</Label>
           <p className="mt-0.5 text-[12px] text-taupe">The floor plan your website books from</p>
           <div data-d="ws-sp-plan" className="mt-3 rounded-md bg-[radial-gradient(circle,rgba(92,79,68,0.12)_1px,transparent_1px)] p-2 [background-size:14px_14px]">
             <SitePlan scale={0.4} d="ws-sp-t5" site={false} />

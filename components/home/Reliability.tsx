@@ -6,9 +6,9 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { SectionHead } from "./ui";
 
 const FACTS = [
-  ["72 hours", "of trading with no internet, with no sale lost"],
+  ["72 hours", "of trading through an internet outage, without losing a sale"],
   ["99.9%", "uptime for the SPEAR cloud"],
-  ["7 years", "every bill and folio kept unaltered"],
+  ["7 years", "of bills and folios, kept unaltered"],
   ["0", "card numbers stored by SPEAR"],
 ];
 
@@ -96,11 +96,15 @@ export default function Reliability() {
             <p className="mt-4 flex items-center gap-2.5 text-[15px]">
               <Cloud size={18} className="text-brass" /> Your website, bookings, channel manager and reports
             </p>
-            <p className="mt-3 text-[14px] text-linen/60">Backed up continuously, and restorable to any minute.</p>
+            <p className="mt-3 text-[14px] text-linen/60">Designed to back up continuously, so it can be restored to any minute.</p>
           </div>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <div data-reveal="" className="mt-16">
+          <h3 className="text-[22px] font-semibold tracking-[-0.01em]">What we&apos;re building SPEAR to do</h3>
+          <p className="mt-2 text-[15px] text-linen/75">These are our design targets for launch.</p>
+        </div>
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {FACTS.map(([figure, meaning]) => (
             <div key={figure} data-reveal="" className="border-t border-white/15 pt-5">
               <dt className="text-[clamp(2.2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.03em] text-brass">{figure}</dt>

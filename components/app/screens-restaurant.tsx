@@ -15,13 +15,13 @@ const QR_MENU = [
 export function OrderingScreen() {
   return (
     <div className="flex h-full flex-col gap-5 p-7">
-      <Head label="Ordering · Azure Bistro" title="Orders coming in" right={<Chip className="px-3 py-1.5 text-[12px]">QR · tablets · till</Chip>} />
+      <Head label="Ordering · Marlowe Bistro" title="Orders coming in" right={<Chip className="px-3 py-1.5 text-[12px]">QR · tablets · till</Chip>} />
       <div className="grid min-h-0 flex-1 grid-cols-[270px_1fr_300px] gap-5">
         {/* The guest's phone, from the QR code on table 6 */}
         <div data-d="od-phone" className="relative mx-auto flex h-full w-[260px] flex-col overflow-hidden rounded-[30px] border-[6px] border-espresso bg-linen">
           <div className="bg-parchment px-4 pb-3 pt-4">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold text-taupe"><QrCode size={12} /> Table 6 · scanned</p>
-            <p className="text-[17px] font-semibold">Azure Bistro</p>
+            <p className="text-[17px] font-semibold">Marlowe Bistro</p>
           </div>
           <div className="flex-1 px-3">
             {QR_MENU.map(([name, price, d]) => (

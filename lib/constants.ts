@@ -22,5 +22,19 @@ export const SOCIALS: { id: "linkedin" | "instagram" | "facebook" | "x" | "youtu
   { id: "youtube", name: "YouTube", url: null },
 ];
 
-// Web3Forms key for the contact form. These keys are meant to be public; they only allow sending to the owner's inbox.
-export const FORM_KEY = "503de41a-ee74-48df-bb31-ba13feab93de";
+// The only address shown on the site.
+export const EMAILS = { enquiries: "james@spear-os.com" };
+
+// Shown until launch. Change the wording here, in the FAQ and on the login page when SPEAR OS goes live.
+export const LAUNCH = { line: "In development. Launching in February 2027.", month: "February 2027" };
+
+export const FOUNDERS = [
+  { name: "Bhagya Ekanayake", url: "https://www.linkedin.com/in/bhagyaekanayake/" },
+  { name: "Omaar Fazey", url: "https://www.linkedin.com/in/omaar-fazey-b7504726a" },
+  { name: "Manuka Yashan", url: "https://www.linkedin.com/in/manukayashan/" },
+];
+
+// The contact form goes to The Code Consortium's own forms service on Cloudflare, which emails it on.
+// The Turnstile site key is public by design; its secret lives only in that service.
+export const FORMS_URL = process.env.NEXT_PUBLIC_FORMS_URL || "https://forms.thecodeconsortium.com";
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGy8eNI4z64ReyTm";

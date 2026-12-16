@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { FORM_KEY } from "@/lib/constants";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { EMAILS, FORMS_URL, asset } from "@/lib/constants";
+import Turnstile from "./Turnstile";
 import { BUTTON_DARK, EYEBROW, H2 } from "./ui";
 
 const FIELD =
@@ -9,21 +10,36 @@ const FIELD =
 
 export default function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [problem, setProblem] = useState("");
+  const [token, setToken] = useState("");
+  const [round, setRound] = useState(0);
+  const opened = useRef(0);
+
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
+
+  function fail(message: string) {
+    setProblem(message);
+    setState("error");
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!token) return fail("The check that you are a person hasn't finished. Please wait a moment and try again.");
     setState("sending");
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const body = new FormData(event.currentTarget);
+    body.append("token", token);
+    body.append("started", String(Date.now() - opened.current));
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: FORM_KEY, subject: "SPEAR OS enquiry", from_name: "spear-os.com", ...data }),
-      });
-      setState(response.ok ? "sent" : "error");
+      const response = await fetch(`${FORMS_URL}/spear`, { method: "POST", body });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.ok) return setState("sent");
+      fail(result.error ?? "That didn't send. Please try again in a moment.");
     } catch {
-      setState("error");
+      fail("We couldn't reach our server. Check your connection and try again.");
     }
+    setRound((n) => n + 1);
   }
 
   return (
@@ -35,12 +51,17 @@ export default function ContactForm() {
             Tell us about your property.
           </h2>
           <p className="mt-5 text-[17px] leading-relaxed text-taupe">
-            Ask about pricing, the modules you&apos;d need or moving over from your current system. We reply within one working day.
+            Ask about the launch, pricing, the modules you&apos;d need or moving over from your current system. We reply within two working days.
+          </p>
+          <p className="mt-4 text-[17px]">
+            <a href={`mailto:${EMAILS.enquiries}`} className="font-semibold underline decoration-brass underline-offset-4 hover:decoration-espresso">
+              {EMAILS.enquiries}
+            </a>
           </p>
         </div>
         {state === "sent" ? (
           <div role="status" className="flex flex-col justify-center rounded-xl bg-sage/10 p-8">
-            <p className="text-[20px] font-semibold">Thank you. We&apos;ll be in touch within one working day.</p>
+            <p className="text-[20px] font-semibold">Thank you. We&apos;ll be in touch within two working days.</p>
           </div>
         ) : (
           <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
@@ -71,13 +92,28 @@ export default function ContactForm() {
               How can we help? <span className="font-normal text-taupe">(optional)</span>
               <textarea name="message" rows={3} className={`${FIELD} py-3`} />
             </label>
+            {/* A trap for bots: people never see it, so anything typed here marks the message as spam. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label>
+                Website
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+            <p className="text-[13px] leading-snug text-taupe sm:col-span-2">
+              We use your details only to reply to you. See our{" "}
+              <a href={asset("/privacy/")} className="font-semibold underline decoration-brass underline-offset-4 hover:text-espresso">
+                Privacy Policy
+              </a>
+              .
+            </p>
+            <Turnstile onToken={setToken} round={round} className="sm:col-span-2 empty:hidden" />
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
               <button type="submit" disabled={state === "sending"} className={`${BUTTON_DARK} disabled:opacity-60`}>
                 {state === "sending" ? "Sending…" : "Send message"}
               </button>
               {state === "error" ? (
                 <p role="alert" className="text-[14px] text-alert">
-                  That didn&apos;t send. Please try again.
+                  {problem}
                 </p>
               ) : null}
             </div>

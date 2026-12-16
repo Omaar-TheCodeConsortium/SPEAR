@@ -34,6 +34,11 @@ export function SpearMeaning({ className = "" }: { className?: string }) {
   );
 }
 
+// Sits under every set of app screens: they are drawn for this site and filled with sample data.
+export function SampleNote({ className = "mt-4" }: { className?: string }) {
+  return <p className={`text-center text-[13px] text-taupe ${className}`}>Design preview with sample data. The finished screens may differ.</p>;
+}
+
 export function SectionHead({
   id,
   eyebrow,

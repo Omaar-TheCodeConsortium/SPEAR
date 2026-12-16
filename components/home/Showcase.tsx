@@ -7,7 +7,7 @@ import Stage, { Cursor } from "@/components/app/Stage";
 import AppShell, { RAIL, RAIL_STEP, type RailKey } from "@/components/app/AppShell";
 import { FrontDeskScreen, HousekeepingScreen, KitchenScreen, RestaurantScreen, RoomsScreen } from "@/components/app/screens";
 import { buildDemo, FILMS, frontDeskDemo, housekeepingDemo, kitchenDemo, resetCamera, restaurantDemo, roomsDemo, type DemoKit } from "@/components/app/demos";
-import { SectionHead } from "./ui";
+import { SampleNote, SectionHead } from "./ui";
 
 type Area = {
   rail: RailKey;
@@ -333,6 +333,7 @@ export default function Showcase() {
           </div>
         ))}
       </div>
+      <SampleNote className="px-5 pt-6" />
     </section>
   );
 }

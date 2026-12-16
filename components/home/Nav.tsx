@@ -13,7 +13,8 @@ const LINKS = [
   ["FAQ", "#faq"],
 ];
 
-export default function Nav() {
+// home: where the section links point from, for pages other than the home page.
+export default function Nav({ home = "" }: { home?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -38,7 +39,7 @@ export default function Nav() {
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8">
-        <a href="#top" className="flex min-h-11 items-center gap-2.5" aria-label="SPEAR OS, back to the top">
+        <a href={home || "#top"} className="flex min-h-11 items-center gap-2.5" aria-label={home ? "SPEAR OS home" : "SPEAR OS, back to the top"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset("/brand/emblem.webp")} alt="" width={32} height={32} className="h-8 w-8" />
           <span className="text-[15px] font-bold tracking-[0.08em]">SPEAR OS</span>
@@ -46,7 +47,7 @@ export default function Nav() {
         <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={href} className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-[14px] font-medium text-taupe transition-colors hover:text-espresso">
+              <a href={`${home}${href}`} className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-[14px] font-medium text-taupe transition-colors hover:text-espresso">
                 {label}
               </a>
             </li>
@@ -60,7 +61,7 @@ export default function Nav() {
             <LogIn size={16} aria-hidden="true" /> Client login
           </Link>
           <a
-            href="#contact"
+            href={`${home}#contact`}
             className="inline-flex min-h-11 items-center rounded-lg bg-espresso px-5 text-[14px] font-semibold text-linen transition-colors hover:bg-brass-deep"
           >
             Contact us
@@ -81,7 +82,7 @@ export default function Nav() {
         <ul id="mobile-menu" className="border-t border-line px-4 pb-4 pt-2 lg:hidden">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-line-soft text-[17px] font-medium">
+              <a href={`${home}${href}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-line-soft text-[17px] font-medium">
                 {label}
               </a>
             </li>

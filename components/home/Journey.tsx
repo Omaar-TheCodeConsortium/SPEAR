@@ -40,7 +40,7 @@ export default function Journey() {
         id="connected-title"
         eyebrow="How it connects"
         title="One guest. One stay. One system."
-        line="Every part of SPEAR shares the same guests, rooms and bills, so nothing is typed twice and nothing gets lost between departments."
+        line="Every part of SPEAR shares the same guests, rooms and bills, so details don't have to be typed again in each department."
       />
       <div className="mx-auto max-w-6xl px-5 pb-8 md:px-8">
         <ol data-stay="" className="relative grid gap-8 md:grid-cols-6 md:gap-4">

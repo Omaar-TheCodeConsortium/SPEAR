@@ -26,7 +26,7 @@ export const MODULE_GROUPS: { name: string; modules: ModuleInfo[] }[] = [
         line: "Rooms, reservations and folios in one record.",
         uses: ["Bookings from every channel land on one calendar", "Restaurant bills post to the folio as they happen", "Checkout settles up and sends the room to be cleaned"],
         links: [
-          ["channel", "OTA bookings queue in order, never double-sold"],
+          ["channel", "OTA bookings land on one calendar, and clashes are flagged"],
           ["pos", "Restaurant bills post straight to the folio"],
           ["housekeeping", "Checkout sends the cleaning job"],
           ["locks", "Room keys follow the stay dates"],
@@ -36,7 +36,7 @@ export const MODULE_GROUPS: { name: string; modules: ModuleInfo[] }[] = [
         id: "booking",
         name: "Booking engine",
         line: "Commission-free bookings on your own website.",
-        uses: ["A booking widget on your own website", "No commission on direct bookings", "Availability locks the moment a guest books"],
+        uses: ["A booking widget on your own website", "No commission on direct bookings", "Availability updates when a guest books"],
         links: [
           ["pms", "Direct bookings land on the room calendar"],
           ["revenue", "Rates update as demand changes"],
@@ -47,7 +47,7 @@ export const MODULE_GROUPS: { name: string; modules: ModuleInfo[] }[] = [
         id: "channel",
         name: "Channel manager",
         line: "Booking.com, Expedia and Agoda kept in step.",
-        uses: ["Rates and rooms in step on every channel", "Bookings queue in order, so no room is sold twice", "Direct and OTA bookings told apart"],
+        uses: ["Rates and rooms in step on every channel", "A booking on one channel updates the others", "Direct and OTA bookings told apart"],
         links: [
           ["pms", "Every OTA booking lands on the calendar"],
           ["revenue", "New rates reach every channel together"],
@@ -203,7 +203,7 @@ export const MODULE_GROUPS: { name: string; modules: ModuleInfo[] }[] = [
         id: "locks",
         name: "Smart locks",
         line: "Apple and Google Wallet room keys.",
-        uses: ["Room keys in Apple and Google Wallet", "Works with Assa Abloy, Salto and Dormakaba locks", "Extend the stay and the key follows, check out and it stops"],
+        uses: ["Room keys in Apple and Google Wallet", "Planned for Assa Abloy, Salto and Dormakaba locks", "Extend the stay and the key follows, check out and it stops"],
         links: [
           ["checkin", "Issued at check-in"],
           ["pms", "Follows the stay dates"],
@@ -239,7 +239,7 @@ export const MODULE_GROUPS: { name: string; modules: ModuleInfo[] }[] = [
         id: "website",
         name: "Hotel website",
         line: "Your site, booking rooms and tables from SPEAR.",
-        uses: ["Your own website on your own domain, secure by default", "Guests choose their table on the floor plan you drew", "Every booking lands on that plan in SPEAR"],
+        uses: ["Your own website on your own domain", "Guests choose their table on the floor plan you drew", "Every booking lands on that plan in SPEAR"],
         links: [
           ["booking", "Rooms booked commission-free"],
           ["floor", "Tables booked straight from your floor plan"],

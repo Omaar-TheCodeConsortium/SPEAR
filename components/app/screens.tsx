@@ -104,8 +104,8 @@ const ARRIVALS = [
 ];
 
 const CHARGES = [
-  { room: "Room 402", guest: "J. Vance", what: "Azure Bistro · Table 8", amount: "$409.82", time: "18:41" },
-  { room: "Room 402", guest: "K. Reynolds", what: "Azure Bistro · Table 12", amount: "$184.50", time: "18:38" },
+  { room: "Room 402", guest: "J. Vance", what: "Marlowe Bistro · Table 8", amount: "$409.82", time: "18:41" },
+  { room: "Room 402", guest: "K. Reynolds", what: "Marlowe Bistro · Table 12", amount: "$184.50", time: "18:38" },
   { room: "Suite 501", guest: "L. Montrose", what: "Cellar Lounge · 2 cocktails", amount: "$62.00", time: "18:22" },
   { room: "Room 215", guest: "J. Martinez", what: "In-room dining · High tea", amount: "$95.00", time: "17:50" },
 ];
@@ -447,7 +447,7 @@ export function RoomsScreen() {
               <span data-d="rm-nights">Room, 3 nights × $474</span>
               <span data-d="rm-room" className="tabular-nums">$1,422.00</span>
             </p>
-            <p className="flex justify-between"><span>Azure Bistro dinner</span><span className="tabular-nums">$340.00</span></p>
+            <p className="flex justify-between"><span>Marlowe Bistro dinner</span><span className="tabular-nums">$340.00</span></p>
             <p className="flex justify-between"><span>Cellar wine selection</span><span className="tabular-nums">$184.00</span></p>
             <p className="flex justify-between"><span>Airport transfer</span><span className="tabular-nums">$120.00</span></p>
           </div>
@@ -500,7 +500,7 @@ export function RestaurantScreen() {
   return (
     <div className="flex h-full flex-col gap-5 p-7">
       <Head
-        label="Restaurant · Azure Bistro"
+        label="Restaurant · Marlowe Bistro"
         title="Main dining room"
         right={
           <>
@@ -582,7 +582,7 @@ export function RestaurantScreen() {
           </div>
         </Card>
       </div>
-      <Toast d="rs-toast" icon={<Receipt size={16} />} title="Room 402 · Julian Vance" line="$409.82 from Azure Bistro added to the folio" />
+      <Toast d="rs-toast" icon={<Receipt size={16} />} title="Room 402 · Julian Vance" line="$409.82 from Marlowe Bistro added to the folio" />
       {/* Used by the offline POS demo */}
       <div data-d="rs-offline" className={`absolute left-[330px] top-8 z-30 flex h-11 items-center gap-2.5 rounded-full bg-espresso px-5 text-[13px] font-semibold text-linen shadow-[0_12px_28px_-10px_rgba(34,27,22,0.5)] ${HIDDEN}`}>
         <WifiOff size={16} className="text-brass" /> <span data-d="rs-offline-text">Internet down · this till is trading on its own</span>
@@ -902,7 +902,7 @@ export function PmsScreen() {
               <p className="flex justify-between border-b border-line-soft py-2"><span>Room, 3 nights × $289</span><span className="tabular-nums">$867.00</span></p>
               <p data-d="pm-charge" className={`flex justify-between rounded border-b border-line-soft px-1 py-2 ${HIDDEN}`}>
                 <span>
-                  <span className="block font-semibold">Azure Bistro · Table 4</span>
+                  <span className="block font-semibold">Marlowe Bistro · Table 4</span>
                   <span className="block text-[11px] text-taupe">Sent from the restaurant till</span>
                 </span>
                 <span className="font-semibold tabular-nums">$126.40</span>

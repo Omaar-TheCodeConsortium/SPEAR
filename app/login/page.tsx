@@ -3,7 +3,7 @@ import LoginView from "@/components/login/LoginView";
 
 export const metadata: Metadata = {
   title: "Client login",
-  description: "Sign in to SPEAR OS, the hotel and restaurant system.",
+  description: "Client login for SPEAR OS opens when it launches, planned for February 2027.",
   alternates: { canonical: "/login/" },
   robots: { index: false, follow: true },
 };
